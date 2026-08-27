@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Consolas", monospace;
+  --font-display: "Syne", "IBM Plex Sans", sans-serif;
+
+  --color-ink-950: #070b14;
+  --color-ink-900: #0b1220;
+  --color-ink-800: #111a2b;
+  --color-ink-700: #182338;
+  --color-ink-600: #243044;
+  --color-mist-100: #e8eefc;
+  --color-mist-300: #a8b7d4;
+  --color-mist-500: #6b7c99;
+  --color-signal: #2dd4bf;
+  --color-warn: #f59e0b;
+  --color-danger: #ef4444;
+  --color-hybrid: #38bdf8;
+  --color-pqc: #34d399;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-mist-100);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(45, 212, 191, 0.12), transparent 55%),
+      radial-gradient(900px 500px at 90% 0%, rgba(56, 189, 248, 0.1), transparent 50%),
+      linear-gradient(180deg, #070b14 0%, #0b1220 40%, #0a101c 100%);
+    background-attachment: fixed;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: rgba(45, 212, 191, 0.35);
+  }
+
+  /* Custom scrollbars — thin teal track for dark UI */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(45, 212, 191, 0.45) rgba(17, 26, 43, 0.65);
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(17, 26, 43, 0.75);
+    border-radius: 999px;
+    margin: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(45, 212, 191, 0.55), rgba(56, 189, 248, 0.45));
+    border-radius: 999px;
+    border: 2px solid rgba(11, 18, 32, 0.9);
+    min-height: 40px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(45, 212, 191, 0.85), rgba(56, 189, 248, 0.7));
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .panel {
+    background: linear-gradient(180deg, rgba(17, 26, 43, 0.92), rgba(11, 18, 32, 0.88));
+    border: 1px solid rgba(36, 48, 68, 0.95);
+    backdrop-filter: blur(10px);
+  }
+
+  .grid-fade {
+    background-image:
+      linear-gradient(rgba(168, 183, 212, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168, 183, 212, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "fingerprints": [
+    {
+      "id": "fp-tls-hybrid-x25519-mlkem768",
+      "name": "TLS hybrid X25519+ML-KEM-768",
+      "status": "verified",
+      "protocol_ids": ["proto-tls13", "proto-quic"],
+      "required_aliases": ["x25519mlkem768"],
+      "candidate_algorithms": ["alg-x25519-mlkem768", "alg-x25519", "alg-mlkem-768"],
+      "classification_hint": "HYBRID",
+      "confidence": "high",
+      "notes": "Named group / key share explicitly hybrid"
+    },
+    {
+      "id": "fp-tls-mlkem-only",
+      "name": "TLS PQC ML-KEM group",
+      "status": "verified",
+      "protocol_ids": ["proto-tls13"],
+      "required_aliases_any": ["mlkem768", "mlkem1024", "mlkem512"],
+      "candidate_algorithms": ["alg-mlkem-768", "alg-mlkem-1024", "alg-mlkem-512"],
+      "classification_hint": "PQC",
+      "confidence": "high"
+    },
+    {
+      "id": "fp-classical-x25519",
+      "name": "Classical X25519 KEX",
+      "status": "verified",
+      "protocol_ids": ["proto-tls13", "proto-quic", "proto-ssh"],
+      "required_aliases": ["x25519"],
+      "exclude_aliases_any": ["mlkem", "kyber", "x25519mlkem"],
+      "candidate_algorithms": ["alg-x25519"],
+      "classification_hint": "CLASSICAL",
+      "confidence": "high"
+    },
+    {
+      "id": "fp-aes-256-gcm-bulk",
+      "name": "AES-256-GCM bulk cipher",
+      "status": "verified",
+      "protocol_ids": ["proto-tls13", "proto-quic"],
+      "required_aliases_any": ["aes256gcm", "0x1302", "TLS_AES_256_GCM_SHA384"],
+      "candidate_algorithms": ["alg-aes-256-gcm"],
+      "classification_hint": null,
+      "confidence": "high"
+    },
+    {
+      "id": "fp-pq-ptt-hybrid-sizes",
+      "name": "PQ-PTT HS1/HS2 with hybrid sizes",
+      "status": "verified",
+      "protocol_ids": ["proto-pq-ptt"],
+      "handshake_sequence": ["HELLO", "PONG", "HS1", "HS2"],
+      "supporting_sizes": [32, 1088],
+      "candidate_algorithms": ["alg-x25519", "alg-mlkem-768", "alg-x25519-mlkem768", "alg-hmac-sha256"],
+      "classification_hint": "HYBRID",
+      "confidence": "medium",
+      "notes": "Size evidence is supporting only; requires handshake sequence match"
+    },
+    {
+      "id": "fp-pqptt-x25519-mlkem768",
+      "name": "PQ-PTT X25519+ML-KEM-768",
+      "status": "verified",
+      "protocol_ids": ["proto-pq-ptt"],
+      "required_aliases": ["x25519", "mlkem768"],
+      "required_aliases_any": [],
+      "supporting_sizes": [32, 1088, 1180],
+      "candidate_algorithms": ["alg-x25519", "alg-mlkem-768", "alg-x25519-mlkem768", "alg-hmac-sha256"],
+      "classification_hint": "HYBRID",
+      "confidence": "high",
+      "notes": "Evidence-based UDP fingerprint: ports 5005/5006, magic D150, HS1 1180-byte layout (12+16+32+1088+32). Derived from observed captures; filename-independent."
+    }
+  ]
+}

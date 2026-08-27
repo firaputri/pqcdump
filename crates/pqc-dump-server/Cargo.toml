@@ -1,0 +1,32 @@
+[package]
+name = "pqc-dump-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Localhost Axum REST + WebSocket API for PQC Dump"
+
+[[bin]]
+name = "pqc-dump-server"
+path = "src/main.rs"
+
+[dependencies]
+pqc-dump-core = { workspace = true }
+pqc-dump-parser = { workspace = true }
+pqc-dump-db = { workspace = true }
+pqc-dump-capture = { workspace = true }
+pqc-dump-crypto-intel = { workspace = true }
+anyhow = { workspace = true }
+axum = { workspace = true }
+chrono = { workspace = true }
+futures = { workspace = true }
+parking_lot = { workspace = true }
+rand = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+uuid = { workspace = true }

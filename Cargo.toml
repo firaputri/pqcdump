@@ -1,0 +1,48 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/pqc-dump-core",
+    "crates/pqc-dump-parser",
+    "crates/pqc-dump-db",
+    "crates/pqc-dump-capture",
+    "crates/pqc-dump-crypto-intel",
+    "crates/pqc-dump-server",
+]
+default-members = ["crates/pqc-dump-server"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["PQC Dump Contributors"]
+repository = "https://github.com/pqcdump/pqcdump"
+
+[workspace.dependencies]
+pqc-dump-core = { path = "crates/pqc-dump-core" }
+pqc-dump-parser = { path = "crates/pqc-dump-parser" }
+pqc-dump-db = { path = "crates/pqc-dump-db" }
+pqc-dump-capture = { path = "crates/pqc-dump-capture" }
+pqc-dump-crypto-intel = { path = "crates/pqc-dump-crypto-intel" }
+
+anyhow = "1"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["ws", "macros", "multipart"] }
+base64 = "0.22"
+bytes = "1"
+chrono = { version = "0.4", features = ["serde"] }
+futures = "0.3"
+hex = "0.4"
+parking_lot = "0.12"
+rand = "0.8"
+rusqlite = { version = "0.32", features = ["bundled", "chrono"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = "0.1"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace", "limit"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4", "v5", "serde"] }

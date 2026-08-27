@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/>
+<title>Modul PQC Dump</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #16202e; background: #fff;
+  line-height: 1.55; font-size: 11pt; margin: 0;
+}
+.doc { max-width: 190mm; margin: 0 auto; }
+h1 {
+  font-size: 22pt; margin: 0 0 .3rem; color: #0f766e;
+  border-bottom: 3px solid #0f766e; padding-bottom: .35rem;
+}
+h2 {
+  font-size: 14pt; margin: 1.5rem 0 .55rem; color: #0b4f6c;
+  border-left: 4px solid #14b8a6; padding-left: .55rem;
+  page-break-after: avoid;
+}
+h3 { font-size: 12pt; margin: 1.1rem 0 .4rem; color: #1e3a5f; page-break-after: avoid; }
+h4 { font-size: 11pt; margin: .9rem 0 .3rem; color: #334155; }
+p { margin: .45rem 0; text-align: justify; }
+ul, ol { margin: .45rem 0 .45rem 1.35rem; padding: 0; }
+li { margin: .2rem 0; }
+ul.checklist { list-style: none; margin-left: .4rem; }
+ul.checklist .box { color: #0f766e; font-weight: 700; margin-right: .3rem; }
+code {
+  font-family: Consolas, "Courier New", monospace; font-size: .88em;
+  background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 3px; padding: .05rem .25rem;
+}
+pre {
+  background: #0f172a; color: #e2e8f0; border-radius: 6px;
+  padding: .7rem .85rem; overflow: hidden; page-break-inside: avoid;
+  font-size: .82em; line-height: 1.4;
+}
+pre code { background: none; border: none; color: inherit; padding: 0; font-size: 1em; }
+.table-wrap { page-break-inside: avoid; margin: .6rem 0 .9rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9em; }
+th, td { border: 1px solid #cbd5e1; padding: .35rem .5rem; text-align: left; vertical-align: top; }
+th { background: #e8f5f3; color: #0b4f6c; font-weight: 600; }
+tbody tr:nth-child(even) { background: #f8fafc; }
+blockquote {
+  margin: .7rem 0; padding: .6rem .9rem;
+  background: #f0fdfa; border-left: 4px solid #14b8a6;
+  color: #134e4a; page-break-inside: avoid;
+}
+hr.section-break { border: none; border-top: 1px solid #e2e8f0; margin: 1.2rem 0; }
+a { color: #0f766e; text-decoration: none; }
+strong { color: #0b2545; }
+</style></head>
+<body><div class="doc">
+<h1 id="modul-pqc-dump">Modul PQC Dump</h1>
+<p><strong>Judul:</strong> Memahami dan Memaparkan PQC Dump   <strong>Jenis:</strong> Modul pembelajaran &amp; bahan presentasi   <strong>Fokus:</strong> Pengertian, tujuan, kegunaan, tahapan, alur, demo, inti produk, dan kelebihan</p>
+<hr class="section-break"/>
+<h2 id="daftar-isi">Daftar Isi</h2>
+<ol>
+<li><a href="#1-pengertian">Pengertian</a></li>
+<li><a href="#2-tujuan">Tujuan</a></li>
+<li><a href="#3-kegunaan">Kegunaan</a></li>
+<li><a href="#4-tahapan">Tahapan</a></li>
+<li><a href="#5-alur-sistem">Alur Sistem</a></li>
+<li><a href="#6-inti-produk">Inti Produk</a></li>
+<li><a href="#7-panduan-demo">Panduan Demo</a></li>
+<li><a href="#8-kelebihan">Kelebihan</a></li>
+<li><a href="#9-batasan--catatan">Batasan &amp; Catatan</a></li>
+<li><a href="#10-ringkasan-paparan-2--3-menit">Ringkasan Paparan</a></li>
+</ol>
+<hr class="section-break"/>
+<h2 id="1-pengertian">1. Pengertian</h2>
+<h3 id="11-apa-itu-pqc-dump">1.1 Apa itu PQC Dump?</h3>
+<p><strong>PQC Dump</strong> adalah <em>network analyzer</em> defensif berbasis web yang bekerja mirip Wireshark, tetapi lebih visual dan berfokus pada:</p>
+<ul>
+<li><strong>identifikasi service</strong> pada lalu lintas jaringan</li>
+<li><strong>klasifikasi penggunaan kriptografi</strong></li>
+<li><strong>penilaian kesiapan migrasi ke Post-Quantum Cryptography (PQC)</strong></li>
+</ul>
+<p>Produk ini menangkap paket secara lokal, mengekstrak metadata protokol/handshake, lalu menampilkannya dalam dashboard agar pengguna dapat melihat apakah koneksi masih klasik, hybrid, PQC, tidak terenkripsi, atau belum teridentifikasi.</p>
+<h3 id="12-apa-yang-dimaksud-pqc">1.2 Apa yang dimaksud PQC?</h3>
+<p><strong>Post-Quantum Cryptography (PQC)</strong> adalah kriptografi yang dirancang agar tetap aman terhadap komputer kuantum. Banyak sistem saat ini masih memakai algoritma klasik (misalnya X25519, RSA). Migrasi ke PQC sering dilakukan bertahap lewat <strong>hybrid</strong> (klasik + PQC), misalnya <code>X25519MLKEM768</code>.</p>
+<h3 id="13-karakter-utama">1.3 Karakter utama</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Aspek</th>
+<th>Penjelasan</th>
+</tr></thead><tbody>
+<tr>
+<td>Sifat</td>
+<td>Defensif / observasional</td>
+</tr>
+<tr>
+<td>Antarmuka</td>
+<td>Dashboard web</td>
+</tr>
+<tr>
+<td>Capture</td>
+<td>Service lokal Rust + TShark/Npcap</td>
+</tr>
+<tr>
+<td>Dekripsi</td>
+<td>Tidak mendekripsi TLS tanpa kunci pemilik</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Klasifikasi, evidence, skor readiness, laporan</td>
+</tr>
+</tbody></table></div>
+<p><strong>Kesimpulan singkat:</strong> PQC Dump = Wireshark yang “bicara bahasa PQC readiness”.</p>
+<hr class="section-break"/>
+<h2 id="2-tujuan">2. Tujuan</h2>
+<h3 id="21-tujuan-umum">2.1 Tujuan umum</h3>
+<p>Membantu organisasi/tim keamanan <strong>melihat dan memahami</strong> postur kriptografi lalu lintas jaringan, khususnya terkait kesiapan menghadapi era komputasi kuantum.</p>
+<h3 id="22-tujuan-khusus">2.2 Tujuan khusus</h3>
+<ol>
+<li><strong>Mengidentifikasi service</strong> yang muncul di jaringan (HTTPS, TLS, DNS, dll.).</li>
+<li><strong>Mengklasifikasikan crypto</strong> tiap flow: UNENCRYPTED, CLASSICAL, HYBRID, PQC, UNKNOWN.</li>
+<li><strong>Menyajikan evidence</strong> (bukti) agar klasifikasi bisa diaudit.</li>
+<li><strong>Memvisualisasikan relasi host</strong> berdasarkan kelas crypto (Crypto Map).</li>
+<li><strong>Mengukur Quantum Readiness</strong> dan menyusun inventori algoritma (CBOM).</li>
+<li><strong>Memberi peringatan</strong> bila service yang seharusnya hybrid/PQC masih klasik.</li>
+<li><strong>Menghasilkan laporan</strong> (JSON/CSV/HTML/PDF) untuk dokumentasi atau presentasi.</li>
+</ol>
+<h3 id="23-tujuan-non-fungsional">2.3 Tujuan non-fungsional</h3>
+<ul>
+<li>Berjalan di <strong>localhost</strong> (aman untuk demo lokal).</li>
+<li>Memisahkan UI dan engine capture (siap dikembangkan lebih lanjut).</li>
+<li>Tidak menyalahgunakan data terenkripsi.</li>
+</ul>
+<hr class="section-break"/>
+<h2 id="3-kegunaan">3. Kegunaan</h2>
+<h3 id="31-untuk-siapa">3.1 Untuk siapa?</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Pengguna</th>
+<th>Manfaat</th>
+</tr></thead><tbody>
+<tr>
+<td>Mahasiswa / peneliti</td>
+<td>Mempelajari TLS/PQC secara praktis</td>
+</tr>
+<tr>
+<td>Tim keamanan (SOC/AppSec)</td>
+<td>Audit postur crypto di lingkungan lab/uji</td>
+</tr>
+<tr>
+<td>Arsitek keamanan</td>
+<td>Inventori algoritma &amp; prioritas migrasi</td>
+</tr>
+<tr>
+<td>Presenter / dosen</td>
+<td>Demo visual kesiapan PQC</td>
+</tr>
+</tbody></table></div>
+<h3 id="32-kegunaan-praktis">3.2 Kegunaan praktis</h3>
+<ol>
+<li><strong>Audit cepat</strong> — apakah HTTPS sudah hybrid (mis. X25519MLKEM768)?</li>
+<li><strong>Pemetaan risiko</strong> — mana koneksi classical / unencrypted?</li>
+<li><strong>Investigasi flow</strong> — buka packet detail + handshake timeline.</li>
+<li><strong>Monitoring live</strong> — lihat flow muncul saat browsing/uji aplikasi.</li>
+<li><strong>Dokumentasi</strong> — unduh laporan PDF/CSV untuk lampiran.</li>
+<li><strong>Kebijakan baseline</strong> — bandingkan observasi vs policy migrasi.</li>
+</ol>
+<h3 id="33-bukan-untuk">3.3 Bukan untuk</h3>
+<ul>
+<li>Menyerang sistem orang lain</li>
+<li>Membongkar isi chat/password terenkripsi</li>
+<li>Menggantikan Wireshark untuk forensik paket mendalam setiap protokol niche</li>
+</ul>
+<hr class="section-break"/>
+<h2 id="4-tahapan">4. Tahapan</h2>
+<h3 id="41-tahapan-instalasi-persiapan">4.1 Tahapan instalasi &amp; persiapan</h3>
+<ol>
+<li>Pasang <strong>Node.js ≥ 20</strong></li>
+<li>Pasang <strong>Rust + Cargo</strong></li>
+<li>Pasang <strong>Visual Studio Build Tools</strong> (MSVC/<code>link.exe</code>) — Windows</li>
+<li>Pasang <strong>Wireshark/TShark</strong></li>
+<li>Pasang <strong>Npcap</strong> (untuk live capture)</li>
+<li>Di folder proyek: <code>npm install</code> dan <code>cargo build -p pqc-dump-server</code></li>
+</ol>
+<h3 id="42-tahapan-menjalankan-sistem">4.2 Tahapan menjalankan sistem</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Langkah</th>
+<th>Perintah / aksi</th>
+<th>Hasil</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td><code>scripts\run-server.bat</code></td>
+<td>API di <code>http://127.0.0.1:8787</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>scripts\run-web.bat</code></td>
+<td>UI di <code>http://127.0.0.1:5173</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Buka browser ke UI</td>
+<td>Dashboard siap</td>
+</tr>
+</tbody></table></div>
+<h3 id="43-tahapan-operasional-siklus-kerja">4.3 Tahapan operasional (siklus kerja)</h3>
+<pre><code>Persiapan → Capture → Analisis → Visualisasi → Investigasi → Pelaporan</code></pre>
+<p>Penjelasan tiap tahap:</p>
+<ol>
+<li><strong>Persiapan</strong> — pilih interface, BPF/preset, session.</li>
+<li><strong>Capture</strong> — Start live capture; paket disimpan PCAPNG + metadata SQLite.</li>
+<li><strong>Analisis</strong> — parser EK/TShark mengekstrak flow, handshake, algoritma.</li>
+<li><strong>Visualisasi</strong> — Services, Crypto Map, Sessions, Migration.</li>
+<li><strong>Investigasi</strong> — Flow Inspector (evidence, handshake, packet tree/hex).</li>
+<li><strong>Pelaporan</strong> — Alerts + Reports (unduh file).</li>
+</ol>
+<h3 id="44-tahapan-klasifikasi-crypto">4.4 Tahapan klasifikasi crypto</h3>
+<p>Untuk setiap flow, sistem meninjau bukti (algoritma KEX/auth/bulk, protokol, cleartext):</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Kelas</th>
+<th>Arti</th>
+<th>Contoh indikator</th>
+</tr></thead><tbody>
+<tr>
+<td>UNENCRYPTED</td>
+<td>Tanpa enkripsi bermakna</td>
+<td>HTTP plain / cleartext</td>
+</tr>
+<tr>
+<td>CLASSICAL</td>
+<td>Hanya klasik</td>
+<td>X25519, AES-GCM</td>
+</tr>
+<tr>
+<td>HYBRID</td>
+<td>Klasik + PQC</td>
+<td>X25519MLKEM768</td>
+</tr>
+<tr>
+<td>PQC</td>
+<td>Murni PQC</td>
+<td>ML-KEM / ML-DSA</td>
+</tr>
+<tr>
+<td>UNKNOWN</td>
+<td>Bukti kurang</td>
+<td>Handshake belum lengkap</td>
+</tr>
+</tbody></table></div>
+<hr class="section-break"/>
+<h2 id="5-alur-sistem">5. Alur Sistem</h2>
+<h3 id="51-alur-teknis-end-to-end">5.1 Alur teknis (end-to-end)</h3>
+<pre><code>[Interface jaringan]
+        │
+        ▼
+[TShark live capture -i / -w pcapng / -T ek]
+        │
+        ▼
+[pqc-dump-capture] ── parse EK ──► Flow + Handshake + PacketMeta
+        │
+        ▼
+[pqc-dump-server] ── simpan SQLite + broadcast WebSocket
+        │
+        ├─► REST API (/api/flows, /services, /crypto-map, …)
+        └─► WS live (/api/ws/live)
+                │
+                ▼
+        [apps/web Dashboard]</code></pre>
+<h3 id="52-alur-pengguna-di-ui">5.2 Alur pengguna di UI</h3>
+<pre><code>Sidebar Session
+      │
+      ├─ Live Capture  → Start/Stop, lihat flow &amp; packet
+      ├─ Services      → kartu service + badge kelas
+      ├─ Crypto Map    → peta host↔host berwarna
+      ├─ Sessions      → daftar flow → klik Inspector
+      ├─ Migration     → skor, CBOM, policy
+      ├─ Alerts        → klik card → Inspector
+      └─ Reports       → generate JSON/CSV/HTML/PDF</code></pre>
+<h3 id="53-alur-data-penyimpanan">5.3 Alur data penyimpanan</h3>
+<pre><code>~/.pqc-dump/ (atau data dir proyek)
+  sessions.db          → session, flow, alert, audit
+  captures/&lt;id&gt;.pcapng → raw packet</code></pre>
+<h3 id="54-alur-keamanan-aplikasi">5.4 Alur keamanan aplikasi</h3>
+<ul>
+<li>API hanya bind <strong>127.0.0.1</strong></li>
+<li>Autentikasi <strong>Bearer token</strong></li>
+<li>Payload terenkripsi tidak ditampilkan sebagai plaintext</li>
+<li>Audit event untuk start/stop capture &amp; generate report</li>
+</ul>
+<hr class="section-break"/>
+<h2 id="6-inti-produk">6. Inti Produk</h2>
+<h3 id="61-stack-inti">6.1 Stack inti</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Lapisan</th>
+<th>Teknologi</th>
+</tr></thead><tbody>
+<tr>
+<td>Frontend</td>
+<td>React + Vite + TypeScript + Tailwind</td>
+</tr>
+<tr>
+<td>Visualisasi</td>
+<td>Cytoscape (Crypto Map), UI panels</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Rust + Axum + Tokio</td>
+</tr>
+<tr>
+<td>Capture</td>
+<td>TShark + Npcap/libpcap</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>SQLite + PCAPNG</td>
+</tr>
+<tr>
+<td>Shared types</td>
+<td><code>packages/shared</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="62-modul-halaman-fitur-inti">6.2 Modul halaman (fitur inti)</h3>
+<h4 id="a-live-capture">A. Live Capture</h4>
+<ul>
+<li>Pilih interface &amp; BPF/preset</li>
+<li>Start/Stop capture</li>
+<li>Flow live + strip packet</li>
+<li>Filter tampilan (All / E2E / class / algorithm)</li>
+</ul>
+<h4 id="b-services">B. Services</h4>
+<ul>
+<li>Agregasi per service name</li>
+<li>Badge kelas crypto (dominan / dari algoritma)</li>
+<li>Metrik: flows, endpoints, risk</li>
+<li>Daftar algoritma terdeteksi</li>
+</ul>
+<h4 id="c-crypto-map">C. Crypto Map</h4>
+<ul>
+<li>Graf host↔host</li>
+<li>Warna sesuai kelas: merah / oranye / biru / hijau / abu</li>
+<li>Node hub (tengah) netral putih</li>
+<li>Filter pengelompokan relasi</li>
+<li>Panel detail relasi</li>
+</ul>
+<h4 id="d-sessions-flow-inspector">D. Sessions &amp; Flow Inspector</h4>
+<ul>
+<li>Daftar flow per session</li>
+<li>Evidence &amp; confidence</li>
+<li>Handshake timeline</li>
+<li>Packet list gaya Wireshark (tree + hex dump)</li>
+</ul>
+<h4 id="e-migration">E. Migration</h4>
+<ul>
+<li>Quantum Readiness Score &amp; grade</li>
+<li>CBOM (Cryptographic Bill of Materials)</li>
+<li>Baseline policy</li>
+</ul>
+<h4 id="f-alerts">F. Alerts</h4>
+<ul>
+<li>Peringatan policy (mis. classical pada service yang diharapkan hybrid/PQC)</li>
+<li>Card dapat diklik untuk inspect</li>
+</ul>
+<h4 id="g-reports">G. Reports</h4>
+<ul>
+<li>Export JSON, CSV, HTML, PDF</li>
+<li>Format tabel: readiness, rekomendasi, services, CBOM</li>
+</ul>
+<h3 id="63-konsep-inti-yang-harus-dikuasai-presenter">6.3 Konsep inti yang harus dikuasai presenter</h3>
+<ol>
+<li><strong>Flow</strong> = satu hubungan 5-tuple/session komunikasi.</li>
+<li><strong>Service</strong> = pengelompokan flow (https, tls, dns, …).</li>
+<li><strong>Crypto class</strong> = label postur kriptografi.</li>
+<li><strong>Evidence</strong> = alasan klasifikasi.</li>
+<li><strong>Readiness</strong> = skor kesiapan migrasi PQC (heuristik produk).</li>
+<li><strong>CBOM</strong> = inventori komponen/algoritma crypto.</li>
+</ol>
+<hr class="section-break"/>
+<h2 id="7-panduan-demo">7. Panduan Demo</h2>
+<h3 id="71-persiapan-demo-5-menit-sebelum">7.1 Persiapan demo (5 menit sebelum)</h3>
+<ul class="checklist">
+<li><span class="box">☐</span> API &amp; Web sudah running</li>
+<li><span class="box">☐</span> Npcap/TShark tersedia</li>
+<li><span class="box">☐</span> Interface Wi-Fi/Ethernet terdeteksi</li>
+<li><span class="box">☐</span> Browser di <code>http://127.0.0.1:5173</code></li>
+<li><span class="box">☐</span> Siapkan skenario traffic (buka situs HTTPS modern)</li>
+</ul>
+<h3 id="72-skrip-demo-812-menit">7.2 Skrip demo (8–12 menit)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>No</th>
+<th>Durasi</th>
+<th>Aksi</th>
+<th>Yang dikatakan</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>1 menit</td>
+<td>Tampilkan dashboard</td>
+<td>“Ini PQC Dump, analyzer defensif fokus PQC readiness.”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2 menit</td>
+<td>Live Capture → pilih interface → preset TLS/HTTPS → Start</td>
+<td>“Kita capture traffic HTTPS secara live.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1 menit</td>
+<td>Tunjuk flow yang muncul</td>
+<td>“Setiap baris adalah flow dengan kelas crypto.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1 menit</td>
+<td>Services</td>
+<td>“HTTPS dengan X25519MLKEM768 dikelompokkan HYBRID.”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2 menit</td>
+<td>Crypto Map + filter HYBRID</td>
+<td>“Peta relasi host; biru = hybrid.”</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2 menit</td>
+<td>Sessions → Inspector</td>
+<td>“Evidence, handshake, dan packet detail tanpa dekripsi.”</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1 menit</td>
+<td>Migration</td>
+<td>“Skor readiness + CBOM untuk prioritas migrasi.”</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1 menit</td>
+<td>Reports → PDF</td>
+<td>“Hasil bisa diekspor untuk dokumentasi.”</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1 menit</td>
+<td>Stop capture + penutup</td>
+<td>“Defensif, lokal, dan berorientasi PQC.”</td>
+</tr>
+</tbody></table></div>
+<h3 id="73-poin-wow-yang-mudah-diingat-audiens">7.3 Poin “wow” yang mudah diingat audiens</h3>
+<ol>
+<li>Warna kelas crypto yang konsisten di seluruh UI.</li>
+<li>Deteksi hybrid seperti <code>X25519MLKEM768</code>.</li>
+<li>Crypto Map yang visual.</li>
+<li>Packet view mirip Wireshark.</li>
+<li>Export PDF langsung.</li>
+</ol>
+<h3 id="74-troubleshooting-singkat-saat-demo">7.4 Troubleshooting singkat saat demo</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Gejala</th>
+<th>Cek</th>
+</tr></thead><tbody>
+<tr>
+<td>Tidak ada interface</td>
+<td>Npcap terpasang? Service perlu elevate?</td>
+</tr>
+<tr>
+<td>Tidak ada flow</td>
+<td>Interface benar? BPF terlalu ketat? Ada traffic?</td>
+</tr>
+<tr>
+<td>Banyak UNKNOWN</td>
+<td>Handshake belum lengkap / belum ada field crypto</td>
+</tr>
+<tr>
+<td>API offline</td>
+<td>Jalankan <code>run-server.bat</code></td>
+</tr>
+</tbody></table></div>
+<hr class="section-break"/>
+<h2 id="8-kelebihan">8. Kelebihan</h2>
+<h3 id="81-kelebihan-produk">8.1 Kelebihan produk</h3>
+<ol>
+<li><strong>Fokus PQC</strong> — bukan sekadar packet sniffer generik.</li>
+<li><strong>Visual &amp; mudah dipaparkan</strong> — map, badge, kartu service.</li>
+<li><strong>Defensif &amp; etis</strong> — tidak mendekripsi tanpa otorisasi.</li>
+<li><strong>Live + historis</strong> — capture real-time dan analisis session tersimpan.</li>
+<li><strong>Evidence-based</strong> — klasifikasi disertai bukti/algoritma.</li>
+<li><strong>Siap dokumentasi</strong> — laporan multi-format termasuk PDF.</li>
+<li><strong>Arsitektur bersih</strong> — UI terpisah dari capture engine.</li>
+<li><strong>Lokal &amp; terkendali</strong> — bind localhost + token.</li>
+</ol>
+<h3 id="82-kelebihan-untuk-pembelajaran">8.2 Kelebihan untuk pembelajaran</h3>
+<ul>
+<li>Menjembatani teori PQC dengan observasi traffic nyata.</li>
+<li>Memperkenalkan konsep hybrid handshake secara konkret.</li>
+<li>Melatih alur investigasi: capture → classify → inspect → report.</li>
+</ul>
+<h3 id="83-kelebihan-untuk-presentasi">8.3 Kelebihan untuk presentasi</h3>
+<ul>
+<li>Alur demo linear dan mudah diikuti.</li>
+<li>Visual warna kelas crypto kuat sebagai “bahasa bersama”.</li>
+<li>Dapat ditutup dengan deliverable (file laporan).</li>
+</ul>
+<hr class="section-break"/>
+<h2 id="9-batasan-catatan">9. Batasan &amp; Catatan</h2>
+<ol>
+<li>Skor Quantum Readiness bersifat <strong>heuristik proyek</strong>, bukan standar resmi NIST/CNSA.</li>
+<li>Live capture Windows membutuhkan <strong>Npcap + privilege</strong> yang memadai.</li>
+<li>Banyak flow bisa <strong>UNKNOWN</strong> jika bukti handshake belum cukup.</li>
+<li>Analisis mengandalkan <strong>metadata TShark</strong>, bukan full DPI semua protokol.</li>
+<li>Mode demo tersedia untuk UI, tetapi capture nyata lebih meyakinkan untuk paparan teknis.</li>
+</ol>
+<hr class="section-break"/>
+<h2 id="10-ringkasan-paparan-23-menit">10. Ringkasan Paparan (2–3 menit)</h2>
+<blockquote><strong>PQC Dump</strong> adalah network analyzer defensif untuk melihat kesiapan Post-Quantum Cryptography di lalu lintas jaringan.   Pengguna menjalankan capture lokal, lalu sistem mengelompokkan koneksi menjadi UNENCRYPTED, CLASSICAL, HYBRID, PQC, atau UNKNOWN.   Dashboard menampilkan Services, Crypto Map, Inspector, skor Migration, Alerts, dan Reports.   Kelebihannya: visual, evidence-based, tidak mendekripsi sembarangan, dan siap dipakai untuk audit serta presentasi migrasi PQC.</blockquote>
+<hr class="section-break"/>
+<h2 id="lampiran-a-istilah-cepat">Lampiran A — Istilah cepat</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Istilah</th>
+<th>Arti singkat</th>
+</tr></thead><tbody>
+<tr>
+<td>Flow</td>
+<td>Satu sesi komunikasi jaringan yang dianalisis</td>
+</tr>
+<tr>
+<td>BPF</td>
+<td>Filter capture (Berkeley Packet Filter)</td>
+</tr>
+<tr>
+<td>SNI</td>
+<td>Nama server pada ClientHello TLS</td>
+</tr>
+<tr>
+<td>CBOM</td>
+<td>Inventori artefak/algoritma kripto</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>Kombinasi klasik + PQC dalam satu mekanisme</td>
+</tr>
+<tr>
+<td>PCAPNG</td>
+<td>Format penyimpanan paket</td>
+</tr>
+</tbody></table></div>
+<h2 id="lampiran-b-url-penting">Lampiran B — URL penting</h2>
+<ul>
+<li>UI: <code>http://127.0.0.1:5173</code></li>
+<li>API: <code>http://127.0.0.1:8787</code></li>
+<li>Health: <code>http://127.0.0.1:8787/api/health</code></li>
+</ul>
+<h2 id="lampiran-c-struktur-folder-relevan">Lampiran C — Struktur folder relevan</h2>
+<pre><code>apps/web                 → Dashboard
+packages/shared          → Kontrak tipe
+crates/pqc-dump-core     → Klasifikasi &amp; scoring
+crates/pqc-dump-parser   → Parser TShark EK
+crates/pqc-dump-capture  → Engine capture
+crates/pqc-dump-db       → SQLite
+crates/pqc-dump-server   → API Axum
+scripts/run-server.bat   → Start API
+scripts/run-web.bat      → Start UI</code></pre>
+<hr class="section-break"/>
+<p><em>Modul ini disusun agar dapat dipelajari mandiri dan dipakai sebagai kerangka paparan PQC Dump.</em></p>
+</div></body></html>

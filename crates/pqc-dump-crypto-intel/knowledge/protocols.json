@@ -1,0 +1,86 @@
+{
+  "version": "1.0.0",
+  "protocols": [
+    {
+      "id": "proto-tls13",
+      "name": "TLS 1.3",
+      "aliases": ["TLS", "tls", "TLSv1.3", "HTTPS"],
+      "ports": [443, 8443],
+      "handshake_messages": ["ClientHello", "ServerHello", "EncryptedExtensions", "Certificate", "CertificateVerify", "Finished"],
+      "supports_pqc": true,
+      "supports_hybrid": true,
+      "status": "verified"
+    },
+    {
+      "id": "proto-tls12",
+      "name": "TLS 1.2",
+      "aliases": ["TLSv1.2", "TLS 1.2"],
+      "ports": [443, 8443],
+      "handshake_messages": ["ClientHello", "ServerHello", "Certificate", "ServerKeyExchange", "ClientKeyExchange", "Finished"],
+      "supports_pqc": false,
+      "supports_hybrid": false,
+      "status": "verified"
+    },
+    {
+      "id": "proto-quic",
+      "name": "QUIC",
+      "aliases": ["QUIC", "quic", "HTTP/3"],
+      "ports": [443],
+      "handshake_messages": ["Initial", "Handshake", "ClientHello", "ServerHello"],
+      "supports_pqc": true,
+      "supports_hybrid": true,
+      "status": "verified"
+    },
+    {
+      "id": "proto-ssh",
+      "name": "SSH",
+      "aliases": ["SSH", "ssh"],
+      "ports": [22],
+      "handshake_messages": ["KEXINIT", "KEXDH", "NEWKEYS"],
+      "supports_pqc": true,
+      "supports_hybrid": true,
+      "status": "verified"
+    },
+    {
+      "id": "proto-wireguard",
+      "name": "WireGuard",
+      "aliases": ["WireGuard", "wireguard"],
+      "ports": [51820],
+      "handshake_messages": ["Handshake Initiation", "Handshake Response"],
+      "supports_pqc": false,
+      "supports_hybrid": false,
+      "status": "verified"
+    },
+    {
+      "id": "proto-pq-ptt",
+      "name": "PQ-PTT",
+      "aliases": ["PQ-PTT", "pq-ptt", "PQPTT"],
+      "ports": [5005, 5006],
+      "handshake_messages": ["HELLO", "PONG", "HS1", "HS2"],
+      "supports_pqc": true,
+      "supports_hybrid": true,
+      "status": "verified",
+      "notes": "UDP PQ push-to-talk style protocol. Header magic D1 50, version 0x01, message types 0x02–0x05. HS1 (0x04) 1180-byte body: 12 hdr + 16 session + 32 X25519 + 1088 ML-KEM-768 CT + 32 HMAC-SHA256. Size is supporting evidence only."
+    },
+    {
+      "id": "proto-http",
+      "name": "HTTP",
+      "aliases": ["HTTP", "http"],
+      "ports": [80, 8080, 8000],
+      "handshake_messages": [],
+      "supports_pqc": false,
+      "supports_hybrid": false,
+      "status": "verified"
+    },
+    {
+      "id": "proto-dns",
+      "name": "DNS",
+      "aliases": ["DNS", "dns", "mDNS", "MDNS"],
+      "ports": [53, 5353],
+      "handshake_messages": [],
+      "supports_pqc": false,
+      "supports_hybrid": false,
+      "status": "verified"
+    }
+  ]
+}

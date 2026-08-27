@@ -1,0 +1,20 @@
+{
+  "name": "pqc-dump",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PQC Dump — defensive network analyzer focused on Post-Quantum Cryptography readiness",
+  "workspaces": [
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @pqc-dump/web",
+    "build": "npm run build -w @pqc-dump/web",
+    "lint": "npm run lint -w @pqc-dump/web",
+    "dev:web": "npm run dev -w @pqc-dump/web",
+    "build:web": "npm run build -w @pqc-dump/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
